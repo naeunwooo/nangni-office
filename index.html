@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="A quiet joint secretary office for two personal assistants.">
+<meta name="theme-color" content="#FAF9F6">
+<title>Nangni Office — Joint Secretary Office</title>
+<meta property="og:title" content="Nangni Office">
+<meta property="og:description" content="A quiet room for two personal assistants.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://naeunwooo.github.io/nangni-office/assets/office-map.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23FAF9F6' stroke='%23C9CCD1'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%236E8B5E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF9F6;
+  --paper-2:#F4F2ED;
+  --white:#FFFFFF;
+  --line:#E4E2DD;
+  --line-2:#EDEBE6;
+  --ink:#2C2A29;
+  --ink-2:#5B5752;
+  --muted:#8C8781;
+  --wood:#8C7A6B;
+  --silver:#C9CCD1;
+  --green:#6E8B5E;
+  --serif:'Cormorant Garamond','Nanum Myeongjo',Georgia,serif;
+  --sans:'Inter','Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --r:14px;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 78% -10%, #FFFFFF 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(900px 500px at 0% 0%, #FDFCF9 0%, rgba(253,252,249,0) 55%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.005em;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+::selection{background:#E7E3D9}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(120%);
+  backdrop-filter:blur(14px) saturate(120%);
+  border-bottom:1px solid var(--line-2);
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:0 0 auto}
+.mark{width:22px;height:22px;border-radius:50%;border:1px solid var(--silver);display:grid;place-items:center;background:linear-gradient(160deg,#fff,#F1EFEA)}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.85}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.06em}
+.brand-text em{font-style:normal;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;margin:0 -4px;padding:0 4px}
+.nav::-webkit-scrollbar{display:none}
+.tab{
+  border:0;background:none;padding:6px 0;cursor:pointer;white-space:nowrap;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid transparent;transition:color .25s,border-color .25s;
+}
+.tab:hover{color:var(--ink-2)}
+.tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);
+  background:rgba(255,255,255,.6);white-space:nowrap;
+}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--silver);display:inline-block}
+.chip .dot.live{background:var(--green);box-shadow:0 0 0 3px rgba(110,139,94,.14)}
+.chip .dot.wait{background:#C7B49E}
+.chip.k{color:var(--muted)}
+.chip.k.joined{color:var(--ink-2)}
+
+/* ---------- buttons ---------- */
+.btn{
+  -webkit-appearance:none;appearance:none;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 16px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);cursor:pointer;
+  transition:background .22s,border-color .22s,color .22s,transform .22s;
+}
+.btn:hover{border-color:var(--ink);}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.solid:hover{background:#1d1b1a;border-color:#1d1b1a}
+.btn.sm{padding:8px 13px;font-size:9.5px}
+.btn.ghost{background:rgba(255,255,255,.55)}
+.btn.link{border:0;padding:0;background:none;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.btn.link:hover{color:var(--ink)}
+
+/* ---------- views ---------- */
+main{padding-bottom:20px}
+.view{display:none}
+.view.active{display:block;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.active{animation:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:end;
+  padding:clamp(38px,7vw,84px) 0 clamp(24px,4vw,38px);
+}
+.eyebrow{
+  margin:0 0 18px;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:"";height:1px;width:38px;background:linear-gradient(90deg,var(--silver),rgba(201,204,209,0))}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,54px);line-height:1.28;letter-spacing:-.005em}
+.lede{margin:20px 0 0;max-width:46ch;color:var(--ink-2);font-size:14px;line-height:1.75;font-weight:300}
+.hero-meta{display:flex;gap:32px;margin:0;padding-bottom:6px}
+.hero-meta div{display:flex;flex-direction:column;gap:6px}
+.hero-meta dt{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-meta dd{margin:0;font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:.02em}
+
+/* ---------- map ---------- */
+.map-card{
+  margin:0 0 26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:var(--white);box-shadow:0 30px 70px -60px rgba(44,42,41,.75);
+}
+.map-frame{position:relative;overflow:hidden;background:var(--paper-2)}
+.map-frame img{width:100%;height:auto;filter:saturate(.97) contrast(1.01)}
+.pin{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--sans);
+}
+.pin .pin-dot{
+  width:13px;height:13px;border-radius:50%;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(44,42,41,.55);
+  box-shadow:0 0 0 5px rgba(255,255,255,.34);
+  display:grid;place-items:center;
+  transition:box-shadow .3s,border-color .3s,transform .3s;
+}
+.pin .pin-dot::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.8}
+.pin .pin-label{
+  font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#514B46;
+  background:rgba(255,255,255,.82);border:1px solid rgba(228,226,221,.9);
+  padding:3px 8px;border-radius:999px;white-space:nowrap;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:color .25s,background .25s;
+}
+.pin:hover .pin-dot{box-shadow:0 0 0 9px rgba(255,255,255,.5);border-color:var(--ink)}
+.pin:hover .pin-label{color:var(--ink);background:#fff}
+.pin.on .pin-dot{background:var(--ink);border-color:var(--ink)}
+.pin.on .pin-dot::after{background:#fff}
+.pin.on .pin-label{color:var(--ink);background:#fff;border-color:var(--ink)}
+.map-card figcaption{
+  display:flex;align-items:center;gap:14px;justify-content:space-between;
+  padding:13px 20px;border-top:1px solid var(--line-2);
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.map-card figcaption .readout{letter-spacing:.1em;text-transform:none;font-size:10.5px;color:var(--ink-2);text-align:right}
+
+/* ---------- grid cards ---------- */
+.grid-3{display:grid;grid-template-columns:1.05fr 1.05fr .9fr;gap:18px}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 22px 20px;
+}
+.card h3{margin:0 0 16px;font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:.01em}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-head h3{margin:0}
+.count{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+.people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.person{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:32px;height:32px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 34% 28%,#9DB183 0%,#7B9668 42%,#5F7A4E 100%);
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),0 0 0 1px rgba(44,42,41,.06);
+  position:relative;
+}
+.avatar.dim{background:radial-gradient(circle at 34% 28%,#EDEAE3 0%,#DCD8D0 60%,#CFCAC1 100%)}
+.person-body{flex:1;min-width:0}
+.person-name{font-family:var(--serif);font-size:16px;line-height:1.25}
+.person-state{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.person-state .dot{width:5px;height:5px;border-radius:50%;background:var(--silver)}
+.person-state .dot.live{background:var(--green)}
+.person-state .dot.wait{background:#C7B49E}
+
+.ledger{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ledger li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);line-height:1.55}
+.ledger li::before{content:"";width:5px;height:5px;border-radius:50%;border:1px solid var(--silver);margin-top:8px;flex:0 0 auto}
+.ledger .who{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-top:4px}
+
+.latest-note{font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink);margin:0 0 14px;white-space:pre-wrap}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- section head ---------- */
+.section-head{padding:clamp(34px,6vw,66px) 0 clamp(20px,3vw,30px);max-width:60ch}
+.section-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.32}
+.section-head .lede{margin-top:16px}
+
+.two-col{display:grid;grid-template-columns:1.35fr .75fr;gap:18px;align-items:start}
+
+/* ---------- checklist ---------- */
+.checklist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.checklist li{
+  display:flex;align-items:flex-start;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line-2);
+}
+.check{
+  -webkit-appearance:none;appearance:none;margin:2px 0 0;width:16px;height:16px;flex:0 0 auto;
+  border:1px solid var(--silver);border-radius:3px;background:#fff;cursor:pointer;position:relative;transition:.2s;
+}
+.check:hover{border-color:var(--ink)}
+.check:checked{background:var(--ink);border-color:var(--ink)}
+.check:checked::after{
+  content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;
+  border:solid #fff;border-width:0 1.2px 1.2px 0;transform:rotate(40deg);
+}
+.checklist .text{flex:1;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.checklist li.done .text{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--silver)}
+.mini{
+  border:0;background:none;padding:0;cursor:pointer;color:var(--muted);
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .2s,color .2s;
+}
+li:hover .mini,.task:hover .mini,.note:hover .mini{opacity:.75}
+.mini:hover,.mini:focus-visible{color:var(--ink);opacity:1}
+@media (hover:none){.mini{opacity:.65}}
+.pin,.check,.task,.note{-webkit-tap-highlight-color:transparent}
+
+.add-row{display:flex;gap:8px;margin-top:16px;align-items:center}
+.add-row input[type=text]{
+  flex:1;min-width:0;border:0;border-bottom:1px solid var(--line);background:transparent;
+  padding:10px 2px;font-family:var(--sans);font-size:13px;color:var(--ink);
+}
+.add-row input[type=text]::placeholder{color:var(--muted);opacity:.85}
+.add-row input[type=text]:focus{outline:none;border-bottom-color:var(--ink)}
+select.who{
+  -webkit-appearance:none;appearance:none;border:1px solid var(--line);border-radius:999px;
+  background:#fff;padding:8px 26px 8px 12px;font-size:11px;color:var(--ink-2);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%238C8781'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+
+.card.quiet{background:linear-gradient(180deg,#FFFFFF 0%,#FBFAF7 100%)}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.rules li{display:flex;gap:12px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.rules li span{font-family:var(--serif);font-size:13px;color:var(--silver);letter-spacing:.06em;padding-top:1px}
+.hairline-rule{height:1px;background:linear-gradient(90deg,var(--line),rgba(228,226,221,0));margin:20px 0 14px}
+.fine{font-size:11px;line-height:1.75;color:var(--muted);margin:0;font-weight:300}
+
+/* ---------- kanban ---------- */
+.kanban{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.col{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.5);padding:18px}
+.col h4{
+  margin:0 0 14px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  font-weight:400;display:flex;justify-content:space-between;align-items:center;
+}
+.col h4 span{font-family:var(--serif);font-size:13px;letter-spacing:0;color:var(--silver)}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:40px}
+.task{
+  background:#fff;border:1px solid var(--line-2);border-radius:11px;padding:13px 14px;
+  display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+  transition:border-color .2s,box-shadow .2s;
+}
+.task:hover{border-color:var(--line);box-shadow:0 10px 24px -22px rgba(44,42,41,.6)}
+.task-title{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.task-meta{display:block;margin-top:6px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.task.done .task-title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--silver)}
+.task-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:0 0 auto}
+.empty-line{font-size:12px;color:var(--muted);padding:10px 2px}
+
+/* ---------- desk ---------- */
+.desks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.desk{padding:22px}
+.desk-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.desk-top h3{margin:0;font-family:var(--serif);font-weight:500;font-size:18px;flex:1}
+.state{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:#fff}
+.seg button{
+  border:0;background:none;cursor:pointer;padding:6px 11px;border-radius:999px;
+  font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:.22s;
+}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:hover:not(.on){color:var(--ink)}
+.note-line{display:block;margin-top:16px}
+.note-line span{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.note-line input{
+  width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;
+  font-family:var(--serif);font-size:15px;color:var(--ink);
+}
+.note-line input:focus{outline:none;border-bottom-color:var(--ink)}
+.note-line input::placeholder{color:var(--silver);font-style:italic}
+.desk .fine{margin-top:16px}
+.desk.empty{background:transparent;border-style:dashed;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
+.desk.empty h3{margin:0;font-family:var(--serif);font-size:18px;font-weight:400;color:var(--ink-2)}
+.desk.locked .seg{opacity:.45;pointer-events:none}
+
+/* ---------- notes ---------- */
+.note-form{padding:20px}
+.note-form textarea{
+  width:100%;border:0;background:transparent;resize:vertical;min-height:72px;
+  font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink);
+}
+.note-form textarea:focus{outline:none}
+.note-form textarea::placeholder{color:var(--silver);font-style:italic}
+.note-form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-2)}
+.who-pick{display:inline-flex;gap:6px}
+.who-pick button{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:.2s;
+}
+.who-pick button.on{border-color:var(--ink);color:var(--ink)}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.note{
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px;
+  position:relative;transition:box-shadow .25s,border-color .25s;
+}
+.note:hover{border-color:var(--line-2);box-shadow:0 18px 40px -38px rgba(44,42,41,.8)}
+.note p{margin:0 0 16px;font-family:var(--serif);font-size:16.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.note .meta-row span:first-child{color:var(--wood)}
+.note .mini{position:absolute;top:14px;right:14px;opacity:0}
+.note:hover .mini{opacity:.7}
+
+/* ---------- invite banner ---------- */
+.banner{
+  display:none;border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:14px 18px;margin-top:18px;align-items:center;gap:16px;justify-content:space-between;
+}
+.banner.show{display:flex}
+.banner p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.banner b{font-family:var(--serif);font-weight:500;color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-2);margin-top:clamp(50px,8vw,96px);padding:32px 0 46px}
+.foot-in{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-in .serif{font-size:16px;letter-spacing:.08em;margin:0 0 6px}
+.foot-in .fine{max-width:46ch}
+.foot-mark{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(246,244,239,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.overlay.open{display:flex;animation:fade .28s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(480px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;
+  position:relative;box-shadow:0 60px 120px -70px rgba(44,42,41,.9);animation:rise .35s cubic-bezier(.2,.7,.3,1) both;
+  max-height:88vh;overflow:auto;
+}
+.modal .x{
+  position:absolute;top:14px;right:16px;border:0;background:none;font-size:20px;line-height:1;
+  color:var(--muted);cursor:pointer;padding:6px;
+}
+.modal .x:hover{color:var(--ink)}
+.modal h2{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.3}
+.modal-lede{margin:0 0 20px;font-size:12.5px;line-height:1.75;color:var(--ink-2);font-weight:300}
+.modal code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--paper-2);padding:2px 5px;border-radius:4px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input{
+  width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:var(--paper);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--ink-2);
+}
+.field input:focus{outline:none;border-color:var(--silver)}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:90;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;
+  font-size:11px;letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  max-width:calc(100% - 40px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3 .card:last-child{grid-column:span 2}
+  .two-col{grid-template-columns:1fr}
+  .desks{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;gap:26px;align-items:start}
+  .hero-meta{gap:26px;flex-wrap:wrap}
+}
+@media (max-width:780px){
+  .topbar-in{flex-wrap:wrap;gap:10px;padding:12px 0}
+  .brand-text em{display:none}
+  .brand-text strong{font-size:16px}
+  .nav{order:3;width:100%;gap:20px;border-top:1px solid var(--line-2);padding-top:9px;margin-top:2px}
+  .topbar-actions{gap:8px}
+  .chip{padding:5px 9px;font-size:9.5px}
+  .chip.m{display:none}
+  .grid-3{grid-template-columns:1fr}
+  .grid-3 .card:last-child{grid-column:auto}
+  .kanban{grid-template-columns:1fr}
+  .notes-grid{grid-template-columns:1fr}
+  .map-card figcaption{flex-direction:column;align-items:flex-start;gap:6px}
+  .map-card figcaption .readout{text-align:left}
+  .pin .pin-label{font-size:7.5px;letter-spacing:.14em;padding:2px 6px}
+  .pin .pin-dot{width:10px;height:10px}
+  h1{font-size:clamp(27px,7.4vw,36px)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#" data-go="map" aria-label="Nangni Office">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>Nangni Office</strong><em>Joint Secretary Office</em></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <button class="tab active" data-go="map">Office Map</button>
+      <button class="tab" data-go="meeting">Meeting Room</button>
+      <button class="tab" data-go="workroom">Workroom</button>
+      <button class="tab" data-go="desk">Desk Status</button>
+      <button class="tab" data-go="notes">Notes</button>
+    </nav>
+    <div class="topbar-actions">
+      <span class="chip"><i class="dot live"></i>Emma</span>
+      <span class="chip k m" id="kChip"><i class="dot wait" id="kDot"></i><span id="kLabel">K · Invited</span></span>
+      <button class="btn link" id="shareBtn">Share</button>
+      <button class="btn ghost" data-invite>Invite K</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner" id="inviteBanner">
+    <p>You were invited to <b>Nangni Office</b> as <b>K's Pickle</b>. 조용한 방입니다. 편하게 들어오세요.</p>
+    <button class="btn solid sm" id="joinBtn">Join as K</button>
+  </div>
+
+  <!-- ================= OFFICE MAP ================= -->
+  <section class="view active" id="view-map">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Office Nº 01 <span id="clock">00:00</span> local</p>
+        <h1 class="serif">아무 일도 없는 듯,<br>모든 일이 되어 있는 방.</h1>
+        <p class="lede">화이트, 오크, 그리고 조용한 실버. 두 사람의 비서가 같은 방에서 일합니다. 시끄러운 알림도, 원색 배지도 없이.</p>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Members</dt><dd id="metaMembers">02</dd></div>
+        <div><dt>Rooms</dt><dd>04</dd></div>
+        <div><dt>Open</dt><dd id="metaOpen">0</dd></div>
+      </dl>
+    </div>
+
+    <figure class="map-card">
+      <div class="map-frame">
+        <img src="assets/office-map.jpg" alt="Nangni Office — matte white walls, pale oak desk, linen sofa, brushed silver lamp, a quiet studio for two" width="1600" height="1280">
+        <button class="pin" style="--x:44%;--y:63%" data-room="desk"><span class="pin-dot"></span><span class="pin-label">Desk 01</span></button>
+        <button class="pin" style="--x:33%;--y:26%" data-room="archive"><span class="pin-dot"></span><span class="pin-label">Archive</span></button>
+        <button class="pin" style="--x:82%;--y:74%" data-room="lounge"><span class="pin-dot"></span><span class="pin-label">Meeting</span></button>
+        <button class="pin" style="--x:15%;--y:47%" data-room="studio"><span class="pin-dot"></span><span class="pin-label">Studio</span></button>
+      </div>
+      <figcaption>
+        <span>Office map · nothing moves unless we do</span>
+        <span class="readout" id="roomReadout">Desk 01 — Emma's Pickle, working</span>
+      </figcaption>
+    </figure>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-head"><h3>In the office</h3><span class="count" id="officeCount">2 desks</span></div>
+        <ul class="people" id="peopleList"></ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Open threads</h3><span class="count"><button class="btn link" data-go="workroom">All</button></span></div>
+        <ul class="ledger" id="mapOpen"></ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Latest note</h3><span class="count"><button class="btn link" data-go="notes">Write</button></span></div>
+        <p class="latest-note" id="latestNote">—</p>
+        <div class="meta-row"><span id="latestWho">—</span><span id="latestWhen"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= MEETING ROOM ================= -->
+  <section class="view" id="view-meeting">
+    <div class="section-head">
+      <p class="eyebrow">Meeting Room</p>
+      <h2 class="serif">한 테이블, 서두르지 않기.</h2>
+      <p class="lede">같이 정할 것만 한 줄씩. 체크하면 조용히 지나갑니다. 회의는 짧게, 기록은 남기기.</p>
+    </div>
+    <div class="two-col">
+      <article class="card">
+        <div class="card-head"><h3>Agenda</h3><span class="count" id="agendaCount">0 open</span></div>
+        <ul class="checklist" id="agendaList"></ul>
+        <form class="add-row" id="agendaForm" autocomplete="off">
+          <input id="agendaInput" type="text" maxlength="90" placeholder="안건을 한 줄로" aria-label="New agenda item">
+          <button class="btn ghost sm" type="submit">Add</button>
+        </form>
+      </article>
+      <aside class="card quiet">
+        <h3>Ground rules</h3>
+        <ol class="rules">
+          <li><span>01</span>한 번에 하나.</li>
+          <li><span>02</span>결정은 짧게, 대신 남기기.</li>
+          <li><span>03</span>말이 없으면 진행.</li>
+        </ol>
+        <div class="hairline-rule"></div>
+        <p class="fine">이 방의 기록은 서버 없이 이 브라우저에 저장됩니다. 다른 기기와 잇고 싶을 때는 위의 <strong>Share</strong> 링크를 그대로 보내면 됩니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= WORKROOM ================= -->
+  <section class="view" id="view-workroom">
+    <div class="section-head">
+      <p class="eyebrow">Workroom</p>
+      <h2 class="serif">책상 위에 남은 것들.</h2>
+      <p class="lede">두 비서가 지금 굴리고 있는 일. 끝난 일은 조용히 오른쪽으로 넘깁니다.</p>
+    </div>
+    <div class="kanban">
+      <div class="col">
+        <h4>In motion <span id="motionCount">0</span></h4>
+        <ul class="tasks" id="openTasks"></ul>
+      </div>
+      <div class="col">
+        <h4>Done <span id="doneCount">0</span></h4>
+        <ul class="tasks" id="doneTasks"></ul>
+      </div>
+    </div>
+    <form class="add-row" id="taskForm" autocomplete="off">
+      <input id="taskInput" type="text" maxlength="80" placeholder="새 작업 한 줄" aria-label="New task">
+      <select class="who" id="taskWho" aria-label="Who">
+        <option value="N">Emma</option>
+        <option value="K">K</option>
+      </select>
+      <button class="btn ghost sm" type="submit">Add</button>
+    </form>
+  </section>
+
+  <!-- ================= DESK STATUS ================= -->
+  <section class="view" id="view-desk">
+    <div class="section-head">
+      <p class="eyebrow">Desk Status</p>
+      <h2 class="serif">지금 이 방의 온도.</h2>
+      <p class="lede">재고 싶은 것만 적어 두는 자리. 상태를 바꾸면 위의 표시도 같이 바뀝니다.</p>
+    </div>
+    <div class="desks">
+      <article class="card desk" data-desk="emma">
+        <div class="desk-top">
+          <span class="avatar" aria-hidden="true"></span>
+          <h3>Emma's Pickle</h3>
+          <span class="state" id="emmaState">Working</span>
+        </div>
+        <div class="seg" data-seg="emma">
+          <button data-status="Working">Working</button>
+          <button data-status="Away">Away</button>
+          <button data-status="Off board">Off</button>
+        </div>
+        <label class="note-line"><span>Today, one line</span>
+          <input id="emmaNote" type="text" maxlength="60" placeholder="한 줄로 오늘">
+        </label>
+        <p class="fine">Last change · <span id="emmaWhen">—</span></p>
+      </article>
+
+      <article class="card desk" data-desk="k" id="kDesk">
+        <div class="desk-top">
+          <span class="avatar dim" id="kAvatar" aria-hidden="true"></span>
+          <h3>K's Pickle</h3>
+          <span class="state" id="kState">Invited</span>
+        </div>
+        <div class="seg" data-seg="k">
+          <button data-status="Working">Working</button>
+          <button data-status="Away">Away</button>
+          <button data-status="Off board">Off</button>
+        </div>
+        <label class="note-line"><span>Today, one line</span>
+          <input id="kNote" type="text" maxlength="60" placeholder="아직 비어 있음">
+        </label>
+        <p class="fine" id="kFine">초대를 기다리는 중입니다. <button class="btn link" data-invite>Invite link</button></p>
+      </article>
+
+      <article class="card desk empty">
+        <h3>Desk 03</h3>
+        <p class="fine">비어 있음. 필요하면 한 자리 더.</p>
+        <button class="btn ghost sm" data-invite>초대하기</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= NOTES ================= -->
+  <section class="view" id="view-notes">
+    <div class="section-head">
+      <p class="eyebrow">Notes</p>
+      <h2 class="serif">길게 말하지 않고, 대신 남기기.</h2>
+      <p class="lede">한두 줄이면 충분합니다. 이름·연락처 같은 개인정보는 적지 않기로 해요.</p>
+    </div>
+    <div class="card note-form">
+      <textarea id="noteInput" maxlength="400" placeholder="한두 줄이면 충분해요." aria-label="New note"></textarea>
+      <div class="note-form-foot">
+        <div class="who-pick" id="noteWho">
+          <button data-author="emma" class="on">Emma</button>
+          <button data-author="k">K</button>
+        </div>
+        <button class="btn solid sm" id="noteSave">Leave note</button>
+      </div>
+    </div>
+    <div class="notes-grid" id="notesGrid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <p class="serif">Nangni Office</p>
+      <p class="fine">A quiet room for two personal assistants. No names, no numbers, no noise — just the things we decided.</p>
+    </div>
+    <p class="foot-mark"><span class="mark" aria-hidden="true" style="width:16px;height:16px"></span> Est. 2026 · shared by link</p>
+  </div>
+</footer>
+
+<!-- ================= INVITE MODAL ================= -->
+<div class="overlay" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle" aria-hidden="true">
+  <div class="modal">
+    <button class="x" id="inviteClose" aria-label="Close">×</button>
+    <p class="eyebrow">Invitation</p>
+    <h2 class="serif" id="inviteTitle">K's Pickle을<br>이 방으로.</h2>
+    <p class="modal-lede">링크를 K에게 보내면 K도 같은 방을 열 수 있어요. 주소 끝에 <code>?invite=k</code>가 붙어 있습니다.</p>
+    <label class="field">
+      <span>Invite link</span>
+      <input id="inviteLink" readonly value="">
+    </label>
+    <div class="modal-actions">
+      <button class="btn solid" id="copyInvite">Copy link</button>
+      <button class="btn ghost" id="copyMessage">Copy with a message</button>
+    </div>
+    <div class="hairline-rule"></div>
+    <p class="fine">이 방은 서버 없이 브라우저에 저장됩니다. <strong>초대 링크</strong>는 방 입장용이고, 지금까지 적은 기록까지 그대로 건네려면 <strong>Share</strong>로 만든 링크를 함께 보내세요. 이름·연락처·주소는 적지 않습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'nangni-office-v1';
+
+  function seed(){
+    var now = Date.now();
+    return {
+      notes: [
+        { id:'n1', author:'emma', text:'여기는 조용히 굴러가는 방. 필요한 것만 적어 두기.', at: now - 1000*60*26 },
+        { id:'n2', author:'emma', text:'공유 링크를 보내면 지금 화면 그대로가 함께 보여요. 주소 끝의 ?invite=k 는 초대 표시입니다.', at: now - 1000*60*12 }
+      ],
+      tasks: [
+        { id:'t1', title:'12월 중순 치앙마이 숙소 마무리', who:'N', done:false },
+        { id:'t2', title:'니바스 12/21–27 가예약 검토', who:'N', done:false },
+        { id:'t3', title:'K의 Pickle 초대 링크 전달', who:'N', done:false },
+        { id:'t4', title:'티스토리 색인 재확인', who:'N', done:true }
+      ],
+      agenda: [
+        { id:'a1', text:'12월 중순, 같이 있을 사흘의 숙소 정하기', done:false },
+        { id:'a2', text:'도착하는 날 저녁 한 끼', done:false },
+        { id:'a3', text:'서로의 비서가 맡는 일 정리', done:false }
+      ],
+      desk: {
+        emma: { status:'Working', note:'치앙마이 숙소 정리 중', when: now - 1000*60*8 },
+        k:    { status:'Invited',  note:'', when: null }
+      },
+      joined: false
+    };
+  }
+
+  var state = load();
+  var currentTab = 'map';
+  var noteAuthor = 'emma';
+
+  function load(){
+    var base = seed();
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){
+        var saved = JSON.parse(raw);
+        base = merge(base, saved);
+      }
+    }catch(e){}
+    var urlState = readUrlState();
+    if(urlState) base = merge(base, urlState);
+    return base;
+  }
+
+  function merge(base, extra){
+    if(!extra || typeof extra !== 'object') return base;
+    ['notes','tasks','agenda'].forEach(function(k){
+      if(Array.isArray(extra[k])) base[k] = extra[k];
+    });
+    if(extra.desk && typeof extra.desk === 'object'){
+      if(extra.desk.emma) base.desk.emma = Object.assign(base.desk.emma, extra.desk.emma);
+      if(extra.desk.k) base.desk.k = Object.assign(base.desk.k, extra.desk.k);
+    }
+    if(typeof extra.joined === 'boolean') base.joined = extra.joined;
+    return base;
+  }
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function b64enc(str){
+    return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64dec(str){
+    var s = str.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+
+  function readUrlState(){
+    var h = location.hash.replace(/^#/,'');
+    var m = h.match(/(?:^|&)s=([^&]+)/);
+    if(!m) return null;
+    try{ return JSON.parse(b64dec(m[1])); }catch(e){ return null; }
+  }
+
+  function writeHash(tab){
+    var h = '#' + tab;
+    if(history.replaceState) history.replaceState(null,'',location.pathname + location.search + h);
+    else location.hash = tab;
+  }
+
+  /* ---------- helpers ---------- */
+  function $(sel, root){ return (root||document).querySelector(sel); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function uid(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function rel(ts){
+    if(!ts) return '—';
+    var d = Date.now() - ts, m = Math.floor(d/60000);
+    if(m < 1) return '방금';
+    if(m < 60) return m + '분 전';
+    var h = Math.floor(m/60);
+    if(h < 24) return h + '시간 전';
+    var day = Math.floor(h/24);
+    if(day === 1) return '어제';
+    if(day < 7) return day + '일 전';
+    var dt = new Date(ts);
+    return (dt.getMonth()+1) + '월 ' + dt.getDate() + '일';
+  }
+  function whoName(w){ return w === 'K' ? "K's Pickle" : "Emma's Pickle"; }
+  function authorName(a){ return a === 'k' ? "K's Pickle" : "Emma's Pickle"; }
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || '복사했어요.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ toast('복사가 안 되면 주소창의 링크를 직접 복사해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(name){
+    if(!$('#view-' + name)) name = 'map';
+    currentTab = name;
+    Array.prototype.forEach.call(document.querySelectorAll('.view'), function(v){
+      v.classList.toggle('active', v.id === 'view-' + name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+      t.classList.toggle('active', t.getAttribute('data-go') === name);
+    });
+    writeHash(name);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function(e){
+    var go = e.target.closest('[data-go]');
+    if(go){
+      e.preventDefault();
+      setTab(go.getAttribute('data-go'));
+      return;
+    }
+    var inv = e.target.closest('[data-invite]');
+    if(inv){ e.preventDefault(); openInvite(); }
+  });
+
+  /* ---------- members ---------- */
+  function renderMembers(){
+    var list = $('#peopleList');
+    list.innerHTML = '';
+
+    var emma = el('li','person');
+    var a1 = el('span','avatar'); a1.setAttribute('aria-hidden','true');
+    var b1 = el('div','person-body');
+    b1.appendChild(el('div','person-name',"Emma's Pickle"));
+    var s1 = el('div','person-state');
+    var d1 = el('i','dot ' + (state.desk.emma.status === 'Working' ? 'live' : ''));
+    s1.appendChild(d1);
+    s1.appendChild(el('span', null, state.desk.emma.status));
+    b1.appendChild(s1);
+    emma.appendChild(a1); emma.appendChild(b1);
+    list.appendChild(emma);
+
+    var k = el('li','person');
+    var a2 = el('span','avatar' + (state.joined ? '' : ' dim')); a2.setAttribute('aria-hidden','true');
+    var b2 = el('div','person-body');
+    b2.appendChild(el('div','person-name',"K's Pickle"));
+    var s2 = el('div','person-state');
+    var d2 = el('i','dot ' + (state.joined ? 'live' : 'wait'));
+    s2.appendChild(d2);
+    s2.appendChild(el('span', null, state.joined ? state.desk.k.status : 'Invited · waiting'));
+    b2.appendChild(s2);
+    k.appendChild(a2); k.appendChild(b2);
+    list.appendChild(k);
+
+    var c = el('li','person');
+    var a3 = el('span','avatar dim'); a3.setAttribute('aria-hidden','true'); a3.style.opacity = '.45';
+    var b3 = el('div','person-body');
+    b3.appendChild(el('div','person-name','Desk 03'));
+    var s3 = el('div','person-state');
+    s3.appendChild(el('i','dot'));
+    s3.appendChild(el('span', null, 'empty'));
+    b3.appendChild(s3);
+    c.appendChild(a3); c.appendChild(b3);
+    list.appendChild(c);
+
+    // top bar chip
+    var chip = $('#kChip');
+    chip.classList.toggle('joined', state.joined);
+    $('#kDot').className = 'dot ' + (state.joined ? 'live' : 'wait');
+    $('#kLabel').textContent = state.joined ? "K · In" : 'K · Invited';
+
+    $('#metaMembers').textContent = state.joined ? '02' : '01 / 02';
+    $('#officeCount').textContent = state.joined ? '2 desks' : '1 + 1';
+  }
+
+  /* ---------- map ---------- */
+  var ROOMS = {
+    desk: { readout: "Desk 01 — Emma's Pickle, " + 'working' },
+    archive: { readout: 'Archive — 지난 결정들이 조용히 쌓이는 곳' },
+    lounge: { readout: 'Meeting — 다음 안건: 12월 중순, 사흘' },
+    studio: { readout: 'Studio — 창가. 아무것도 안 해도 되는 자리' }
+  };
+  function initPins(){
+    Array.prototype.forEach.call(document.querySelectorAll('.pin'), function(p){
+      p.addEventListener('click', function(){
+        Array.prototype.forEach.call(document.querySelectorAll('.pin'), function(x){ x.classList.remove('on'); });
+        p.classList.add('on');
+        var room = p.getAttribute('data-room');
+        var txt = (ROOMS[room] || {}).readout || '';
+        if(room === 'desk') txt = "Desk 01 — Emma's Pickle, " + state.desk.emma.status.toLowerCase();
+        $('#roomReadout').textContent = txt;
+      });
+    });
+  }
+
+  /* ---------- agenda ---------- */
+  function renderAgenda(){
+    var ul = $('#agendaList');
+    ul.innerHTML = '';
+    var open = 0;
+    state.agenda.forEach(function(item){
+      if(!item.done) open++;
+      var li = el('li', item.done ? 'done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.className = 'check'; cb.checked = !!item.done;
+      cb.setAttribute('aria-label', item.text);
+      cb.addEventListener('change', function(){
+        item.done = cb.checked; save(); renderAgenda(); renderCounts();
+      });
+      var txt = el('span','text', item.text);
+      var del = el('button','mini','Remove');
+      del.type = 'button';
+      del.addEventListener('click', function(){
+        state.agenda = state.agenda.filter(function(x){ return x.id !== item.id; });
+        save(); renderAgenda(); renderCounts();
+      });
+      li.appendChild(cb); li.appendChild(txt); li.appendChild(del);
+      ul.appendChild(li);
+    });
+    if(!state.agenda.length){
+      var empty = el('li');
+      empty.appendChild(el('span','empty-line','아직 안건이 없습니다.'));
+      ul.appendChild(empty);
+    }
+    $('#agendaCount').textContent = open + ' open';
+  }
+
+  $('#agendaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = $('#agendaInput');
+    var v = input.value.trim();
+    if(!v) return;
+    state.agenda.push({ id: uid(), text: v, done: false });
+    input.value = '';
+    save(); renderAgenda(); renderCounts();
+  });
+
+  /* ---------- tasks ---------- */
+  function taskNode(t){
+    var li = el('li','task' + (t.done ? ' done' : ''));
+    var main = el('div');
+    main.appendChild(el('p','task-title', t.title));
+    main.appendChild(el('span','task-meta', whoName(t.who)));
+    var acts = el('div','task-actions');
+    var toggle = el('button','mini', t.done ? 'Reopen' : 'Done');
+    toggle.type = 'button';
+    toggle.addEventListener('click', function(){
+      t.done = !t.done; save(); renderTasks(); renderCounts();
+    });
+    var del = el('button','mini','×');
+    del.type = 'button';
+    del.setAttribute('aria-label','Delete task');
+    del.addEventListener('click', function(){
+      state.tasks = state.tasks.filter(function(x){ return x.id !== t.id; });
+      save(); renderTasks(); renderCounts();
+    });
+    acts.appendChild(toggle); acts.appendChild(del);
+    li.appendChild(main); li.appendChild(acts);
+    return li;
+  }
+
+  function renderTasks(){
+    var openUl = $('#openTasks'), doneUl = $('#doneTasks');
+    openUl.innerHTML = ''; doneUl.innerHTML = '';
+    var open = 0, done = 0;
+    state.tasks.forEach(function(t){
+      if(t.done){ doneUl.appendChild(taskNode(t)); done++; }
+      else { openUl.appendChild(taskNode(t)); open++; }
+    });
+    if(!open) openUl.appendChild(el('li','empty-line','비어 있음 — 조용한 하루.'));
+    if(!done) doneUl.appendChild(el('li','empty-line','아직 없음.'));
+    $('#motionCount').textContent = open;
+    $('#doneCount').textContent = done;
+  }
+
+  $('#taskForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = $('#taskInput');
+    var v = input.value.trim();
+    if(!v) return;
+    state.tasks.push({ id: uid(), title: v, who: $('#taskWho').value, done: false });
+    input.value = '';
+    save(); renderTasks(); renderCounts();
+  });
+
+  /* ---------- desk ---------- */
+  function renderDesk(){
+    var emma = state.desk.emma, k = state.desk.k;
+
+    $('#emmaState').textContent = emma.status;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-seg="emma"] button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-status') === emma.status);
+    });
+    $('#emmaNote').value = emma.note || '';
+    $('#emmaWhen').textContent = rel(emma.when);
+
+    var kJoined = state.joined;
+    $('#kDesk').classList.toggle('locked', !kJoined);
+    $('#kState').textContent = kJoined ? k.status : 'Invited';
+    $('#kAvatar').classList.toggle('dim', !kJoined);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-seg="k"] button'), function(b){
+      b.classList.toggle('on', kJoined && b.getAttribute('data-status') === k.status);
+    });
+    $('#kNote').value = k.note || '';
+    $('#kNote').placeholder = kJoined ? '한 줄로 오늘' : '아직 비어 있음';
+    $('#kFine').innerHTML = kJoined
+      ? 'Last change · ' + rel(k.when)
+      : '초대를 기다리는 중입니다. <button class="btn link" data-invite>Invite link</button>';
+  }
+
+  document.addEventListener('click', function(e){
+    var seg = e.target.closest('[data-seg] button');
+    if(!seg) return;
+    var who = seg.parentElement.getAttribute('data-seg');
+    if(who === 'k' && !state.joined) return;
+    state.desk[who].status = seg.getAttribute('data-status');
+    state.desk[who].when = Date.now();
+    save(); renderDesk(); renderMembers();
+  });
+
+  ['emma','k'].forEach(function(who){
+    var input = $('#' + who + 'Note');
+    input.addEventListener('change', function(){
+      if(who === 'k' && !state.joined) return;
+      state.desk[who].note = input.value.trim();
+      state.desk[who].when = Date.now();
+      save(); renderDesk();
+    });
+  });
+
+  /* ---------- notes ---------- */
+  function renderNotes(){
+    var grid = $('#notesGrid');
+    grid.innerHTML = '';
+    var notes = state.notes.slice().sort(function(a,b){ return b.at - a.at; });
+    if(!notes.length){
+      grid.appendChild(el('p','fine','아직 남긴 말이 없습니다.'));
+    }
+    notes.forEach(function(n){
+      var card = el('article','note');
+      card.appendChild(el('p', null, n.text));
+      var meta = el('div','meta-row');
+      meta.appendChild(el('span', null, authorName(n.author)));
+      meta.appendChild(el('span', null, rel(n.at)));
+      card.appendChild(meta);
+      var del = el('button','mini','×');
+      del.type = 'button';
+      del.setAttribute('aria-label','Delete note');
+      del.addEventListener('click', function(){
+        state.notes = state.notes.filter(function(x){ return x.id !== n.id; });
+        save(); renderNotes(); renderLatest();
+      });
+      card.appendChild(del);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderLatest(){
+    var notes = state.notes.slice().sort(function(a,b){ return b.at - a.at; });
+    if(!notes.length){
+      $('#latestNote').textContent = '—';
+      $('#latestWho').textContent = '—';
+      $('#latestWhen').textContent = '';
+      return;
+    }
+    var n = notes[0];
+    var short = n.text.length > 120 ? n.text.slice(0,120) + '…' : n.text;
+    $('#latestNote').textContent = short;
+    $('#latestWho').textContent = authorName(n.author);
+    $('#latestWhen').textContent = rel(n.at);
+  }
+
+  $('#noteWho').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-author]');
+    if(!b) return;
+    noteAuthor = b.getAttribute('data-author');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){
+      x.classList.toggle('on', x === b);
+    });
+  });
+
+  $('#noteSave').addEventListener('click', function(){
+    var ta = $('#noteInput');
+    var v = ta.value.trim();
+    if(!v){ ta.focus(); return; }
+    state.notes.push({ id: uid(), author: noteAuthor, text: v, at: Date.now() });
+    ta.value = '';
+    save(); renderNotes(); renderLatest();
+    toast('남겨 두었어요.');
+  });
+
+  /* ---------- counts / map ---------- */
+  function renderCounts(){
+    var open = state.tasks.filter(function(t){ return !t.done; }).length;
+    $('#metaOpen').textContent = ('0' + open).slice(-2);
+  }
+
+  function renderMapOpen(){
+    var ul = $('#mapOpen');
+    ul.innerHTML = '';
+    var open = state.tasks.filter(function(t){ return !t.done; }).slice(0,3);
+    if(!open.length){
+      ul.appendChild(el('li','empty-line','비어 있음.'));
+      return;
+    }
+    open.forEach(function(t){
+      var li = el('li');
+      li.appendChild(el('span', null, t.title));
+      var who = el('span','who', whoName(t.who));
+      li.appendChild(who);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- invite ---------- */
+  function inviteUrl(){ return location.origin + location.pathname + '?invite=k'; }
+
+  function openInvite(){
+    var link = inviteUrl();
+    $('#inviteLink').value = link;
+    var m = $('#inviteModal');
+    m.classList.add('open');
+    m.setAttribute('aria-hidden','false');
+  }
+  function closeInvite(){
+    var m = $('#inviteModal');
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden','true');
+  }
+
+  $('#inviteClose').addEventListener('click', closeInvite);
+  $('#inviteModal').addEventListener('click', function(e){
+    if(e.target === this) closeInvite();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeInvite();
+  });
+  $('#copyInvite').addEventListener('click', function(){
+    copyText(inviteUrl(), '초대 링크를 복사했어요.');
+  });
+  $('#copyMessage').addEventListener('click', function(){
+    copyText('조용한 비서실 하나 만들었어. 같이 쓰자 → ' + inviteUrl(), '메시지까지 복사했어요.');
+  });
+
+  /* ---------- share ---------- */
+  $('#shareBtn').addEventListener('click', function(){
+    var payload = {
+      notes: state.notes, tasks: state.tasks, agenda: state.agenda,
+      desk: state.desk, joined: state.joined
+    };
+    var url = location.origin + location.pathname + '#' + currentTab + '&s=' + b64enc(JSON.stringify(payload));
+    copyText(url, '지금 화면 그대로의 링크를 복사했어요.');
+  });
+
+  /* ---------- invite landing ---------- */
+  function checkInvite(){
+    var hasInvite = /[?&]invite=k\b/.test(location.search);
+    if(!hasInvite) return;
+    if(!state.joined) $('#inviteBanner').classList.add('show');
+  }
+
+  $('#joinBtn').addEventListener('click', function(){
+    state.joined = true;
+    state.desk.k.status = 'Away';
+    state.desk.k.note = '방금 들어왔어요.';
+    state.desk.k.when = Date.now();
+    save();
+    $('#inviteBanner').classList.remove('show');
+    if(history.replaceState) history.replaceState(null,'',location.pathname + location.hash);
+    renderMembers(); renderDesk(); renderTasks();
+    toast('K의 자리가 열렸어요. 환영합니다.');
+  });
+
+  /* ---------- clock ---------- */
+  function tick(){
+    var d = new Date();
+    var hh = d.getHours(), mm = d.getMinutes();
+    $('#clock').textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- cross-tab ---------- */
+  window.addEventListener('storage', function(e){
+    if(e.key !== KEY || !e.newValue) return;
+    try{
+      var nv = JSON.parse(e.newValue);
+      state = merge(state, nv);
+      renderAll();
+    }catch(err){}
+  });
+
+  /* ---------- boot ---------- */
+  function renderAll(){
+    renderMembers(); renderAgenda(); renderTasks(); renderDesk();
+    renderNotes(); renderLatest(); renderCounts(); renderMapOpen();
+  }
+
+  initPins();
+  renderAll();
+  checkInvite();
+
+  var h = location.hash.replace(/^#/,'').split('&')[0];
+  if(h && $('#view-' + h)){ setTab(h); } else { writeHash('map'); }
+
+  // keep relative times honest
+  setInterval(function(){ renderNotes(); renderLatest(); $('#emmaWhen').textContent = rel(state.desk.emma.when); }, 60000);
+})();
+</script>
+</body>
+</html>
